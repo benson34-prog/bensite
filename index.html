@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benson FX Flow KE | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="brand">Benson <span>FX Flow KE</span></a>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="lessons/index.html">Lessons</a></li>
+                    <li><a href="feed/index.html">Feed</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="profile/profile.html">Admin's Profile</a></li>
+                    <li><a href="#" id="theme-toggle" style="color: var(--accent-mint);">🌓 Theme</a></li>
+                </ul>
+
+                <button class="menu-btn" id="menu-toggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Welcome to Benson FX Flow KE</h1>
+                <p class="hero-subtitle">Your Professional Forex Learning & Trading Hub. Navigate the digital markets with confidence and clarity.</p>
+                <div class="hero-actions">
+                    <a href="lessons/index.html" class="btn btn-primary">Explore Lessons</a>
+                    <a href="#feed" class="btn btn-outline">Recent Updates</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="lessons">
+            <div class="container">
+                <h2 class="section-title">Featured Lessons</h2>
+                <div class="grid">
+                    <article class="card">
+                        <span class="card-tag">Beginner</span>
+                        <h3>Introduction to FX</h3>
+                        <p>Master the basics of currency pairs, pips, and market sessions.</p>
+                        <div class="card-meta">
+                            <span>⏱ 20 Mins</span>
+                        </div>
+                        <br>
+                        <a href="lessons/lesson1.html" class="btn btn-outline" style="width: 100%;">Start Learning</a>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-tag">Intermediate</span>
+                        <h3>Technical Analysis</h3>
+                        <p>Diving deep into support, resistance, and trendline mastery.</p>
+                        <div class="card-meta">
+                            <span>⏱ 45 Mins</span>
+                        </div>
+                        <br>
+                        <a href="lessons/lesson2.html" class="btn btn-outline" style="width: 100%;">Start Learning</a>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-tag">Advanced</span>
+                        <h3>Smart Money Concepts</h3>
+                        <p>Understand institutional order flow and liquidity inducement.</p>
+                        <div class="card-meta">
+                            <span>⏱ 60 Mins</span>
+                        </div>
+                        <br>
+                        <a href="lessons/lesson3.html" class="btn btn-outline" style="width: 100%;">Start Learning</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+       <section id="feed">
+    <div class="container">
+        <h2 class="section-title">Market Feed</h2>
+        
+        <div class="card" style="margin-bottom: 30px; border: 1px dashed var(--accent-mint);">
+            <button id="show-admin-btn" class="btn btn-outline" style="width: 100%; margin-bottom: 10px;">+ New Admin Post</button>
+            
+            <div id="admin-form-container" style="display: none; padding: 20px; border-top: 1px solid var(--border-subtle);">
+                <input type="password" id="admin-pass" placeholder="Enter Admin Password" class="btn-outline" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
+                <input type="text" id="post-title" placeholder="Post Title (e.g. EUR/USD Setup)" class="btn-outline" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
+                <textarea id="post-content" placeholder="Write your analysis..." rows="4" class="btn-outline" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; font-family: inherit;"></textarea>
+                <input type="text" id="post-youtube" placeholder="YouTube Link (Optional)" class="btn-outline" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
+                <button id="submit-post" class="btn btn-primary" style="width: 100%;">Publish to Feed</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div id="firebase-feed">
+                <p style="text-align: center; color: var(--text-muted);">Loading market insights...</p>
+            </div>
+        </div>
+    </div>
+</section>
+        <section id="admin-profile">
+            <div class="container">
+                <h2 class="section-title">Admin & Vision</h2>
+                <div class="card" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 30px;">
+                    <div class="profile-img-container" style="flex-shrink: 0;">
+                        <img src="bensonpic.jpeg" alt="Benson" style="width: 150px; height: 150px; border-radius: 20px; object-fit: cover; border: 2px solid var(--accent-mint); box-shadow: 0 0 15px var(--accent-glow);">
+                    </div>
+                    
+                    <div style="flex: 1; min-width: 280px;">
+                        <h3 style="color: var(--accent-mint); margin-bottom: 10px;">Benson (Lead Strategist)</h3>
+                        <p style="margin-bottom: 20px; color: var(--text-primary);">
+                            As the creator of Benson FX Flow KE, I am dedicated to bridging the gap between complex market theory and actionable trading execution. My approach combines Technical Analysis with deep Sentiment insights.
+                        </p>
+
+                        <div class="future-plans" style="padding-top: 15px; border-top: 1px solid var(--border-subtle);">
+                            <h4 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px;">Roadmap & Web Integration</h4>
+                            <ul style="list-style: none; color: var(--text-secondary); font-size: 0.95rem;">
+                                <li style="margin-bottom: 8px;">🚀 <strong>Advanced Integration:</strong> Transitioning this platform into a full community-driven web app with real-time Firestore database updates.</li>
+                                <li style="margin-bottom: 8px;">📈 <strong>Future Trading:</strong> Scaling towards automated signal distribution and institutional-grade backtesting tools.</li>
+                                <li>🌐 <strong>Interactive Learning:</strong> Developing a progress-tracking system for students within the "Lessons" module.</li>
+                            </ul>
+                        </div>
+                        <br>
+                        <a href="profile/profile.html" style="color: var(--accent-mint); font-weight: 600;">View Full Profile →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="brand">Benson <span>FX Flow KE</span></div>
+                <p class="footer-text">&copy; 2026 Benson FX Flow KE. All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="about.html" style="color: var(--text-secondary); margin: 0 10px;">About</a>
+                    <a href="help.html" style="color: var(--text-secondary); margin: 0 10px;">Help</a>
+                    <a href="mailto:admin@bensonfx.com" style="color: var(--text-secondary); margin: 0 10px;">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

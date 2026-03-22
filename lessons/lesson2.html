@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Analysis | Benson FX Flow KE</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Layout Structure --- */
+        .lesson-wrapper {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            margin-top: 40px;
+            padding-bottom: 80px;
+        }
+
+        /* Sidebar Navigation */
+        .lesson-sidebar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 24px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            z-index: 10;
+        }
+
+        .lesson-nav-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .lesson-nav-item {
+            padding: 14px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+            line-height: 1.3;
+        }
+
+        .lesson-nav-item:hover {
+            background: rgba(0, 255, 163, 0.05);
+            color: var(--accent-mint);
+        }
+
+        .lesson-nav-item.active {
+            background: var(--accent-mint);
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 40px;
+            min-height: 80vh;
+            scroll-margin-top: 120px; /* Important for the auto-scroll */
+        }
+
+        /* Banner Image at Top of Content */
+        .lesson-banner {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-subtle);
+            display: block;
+        }
+
+        .topic-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .topic-content.active {
+            display: block;
+        }
+
+        /* PDF Download Box */
+        .pdf-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap; /* Fix for small screens */
+        }
+
+        .pdf-link {
+            background: var(--accent-mint);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .pdf-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .mobile-notice {
+            display: none;
+            background: rgba(0, 255, 163, 0.1);
+            color: var(--accent-mint);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px dashed var(--accent-mint);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MOBILE FIXES --- */
+        @media (max-width: 992px) {
+            .lesson-wrapper {
+                display: block; /* Changes grid to block to prevent mixing */
+            }
+            .lesson-sidebar {
+                position: relative;
+                top: 0;
+                margin-bottom: 30px;
+                width: auto;
+            }
+            .content-area {
+                padding: 25px;
+                width: auto;
+            }
+            .mobile-notice {
+                display: block;
+            }
+            .pdf-box {
+                flex-direction: column;
+                text-align: center;
+            }
+            .pdf-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="brand">Benson <span>FX Flow KE</span></a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="index.html" class="active">Lessons</a></li>
+                    <li><a href="../feed/index.html">Feed</a></li>
+                    <li><a href="../help.html">Help</a></li>
+                    <li><a href="../profile/index.html">Admin's Profile</a></li>
+                </ul>
+                <button class="menu-btn" id="menu-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="lesson-wrapper">
+            
+            <aside class="lesson-sidebar">
+                <h3 style="color: var(--accent-mint); font-size: 1.1rem; margin-bottom: 15px;">Technical Analysis</h3>
+                <div class="mobile-notice">✨ Topic selected! Scroll down to the content below.</div>
+                
+                <ul class="lesson-nav-list">
+                    <li class="lesson-nav-item active" onclick="showTopic('foundations', this)">1. Foundational Concepts</li>
+                    <li class="lesson-nav-item" onclick="showTopic('structure', this)">2. Price Action & Structure</li>
+                    <li class="lesson-nav-item" onclick="showTopic('candlesticks', this)">3. Candlestick Patterns</li>
+                    <li class="lesson-nav-item" onclick="showTopic('chart-patterns', this)">4. Geometric Formations</li>
+                    <li class="lesson-nav-item" onclick="showTopic('indicators', this)">5. Technical Indicators</li>
+                    <li class="lesson-nav-item" onclick="showTopic('advanced-tools', this)">6. Advanced Tools & Strategies</li>
+                    <li class="lesson-nav-item" onclick="showTopic('risk-management', this)">7. Risk Management in TA</li>
+                </ul>
+            </aside>
+
+            <main class="content-area" id="main-content">
+                <img src="../lesson2img/tech-analysis-main.jpg" alt="Technical Analysis Image" class="lesson-banner">
+
+                <div id="foundations" class="topic-content active">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Foundational Concepts</h2>
+                    <p>Understanding the "Dow Theory", reading line/bar/candlestick charts, and mastering multi-timeframe analysis from 1-min to 1-month.</p>
+                    <div class="pdf-box">
+                        <p style="color: var(--text-secondary);">Principles of TA & Chart Types Summary</p>
+                        <a href="../lesson2pdfs/foundations.pdf" class="pdf-link" target="_blank">Click here to Learn In PDF for Free</a>
+                    </div>
+                </div>
+
+                <div id="structure" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Price Action & Market Structure</h2>
+                    <p>Identifying Support & Resistance, Trend Identification (Uptrends/Downtrends), and drawing professional Trendlines and Channels.</p>
+                    <div class="pdf-box">
+                        <p style="color: var(--text-secondary);">Support, Resistance & Trend Identification</p>
+                        <a href="../lesson2pdfs/market_structure.pdf" class="pdf-link" target="_blank">Click here to Learn In PDF for Free</a>
+                    </div>
+                </div>
+
+                <div id="candlesticks" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Candlestick Patterns</h2>
+                    <p>Deep dive into Hammers, Shooting Stars, Dojis, and multi-candle patterns like Engulfing and Morning Stars.</p>
+                    <div class="pdf-box">
+                        <p style="color: var(--text-secondary);">Visual Guide to Candlestick Analysis</p>
+                        <a href="../lesson2pdfs/candlesticks.pdf" class="pdf-link" target="_blank">Click here to Learn In PDF for Free</a>
+                    </div>
+                </div>
+
+                <div id="chart-patterns" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Chart Patterns</h2>
+                    <p>Spotting Geometric Formations like Head & Shoulders, Double Tops, Triangles, Flags, and Pennants.</p>
+                    <div class="pdf-box">
+                        <p style="color: var(--text-secondary);">Geometric Chart Patterns Masterlist</p>
+                        <a href="../lesson2pdfs/chart_patterns.pdf" class="pdf-link" target="_blank">Click here to Learn In PDF for Free</a>
+                    </div>
+                </div>
+
+                <div id="indicators" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Technical Indicators</h2>
+                    <p>Using Moving Averages, RSI, Bollinger Bands, and MACD for confirmation and momentum analysis.</p>
+                    <div class="pdf-box">
+                        <p style="color: var(--text-secondary);">Indicator Strategies & Confluence</p>
+                        <a href="../lesson2pdfs/indicators.pdf" class="pdf-link" target="_blank">Click here to Learn In PDF for Free</a>
+                    </div>
+                </div>
+
+                <div id="advanced-tools" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Advanced Tools & Strategies</h2>
+                    <p>Introduction to Fibonacci Retracements, Harmonic Patterns, Elliot Wave Theory, and Volume Analysis.</p>
+                    <div class="pdf-box">
+                        <p style="color: var(--text-secondary);">Advanced TA & Harmonic Trading</p>
+                        <a href="../lesson2pdfs/advanced_strategies.pdf" class="pdf-link" target="_blank">Click here to Learn In PDF for Free</a>
+                    </div>
+                </div>
+
+                <div id="risk-management" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Risk Management in TA</h2>
+                    <p>Setting Technical Stop-Losses, calculating Risk-Reward Ratios (R:R), and maintaining a Trading Journal.</p>
+                    <div class="pdf-box">
+                        <p style="color: var(--text-secondary);">Math & Psychology of Risk</p>
+                        <a href="../lesson2pdfs/risk_management.pdf" class="pdf-link" target="_blank">Click here to Learn In PDF for Free</a>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    
+    <script>
+        function showTopic(topicId, element) {
+            // Hide all content blocks
+            document.querySelectorAll('.topic-content').forEach(c => c.classList.remove('active'));
+            // Reset sidebar active states
+            document.querySelectorAll('.lesson-nav-item').forEach(i => i.classList.remove('active'));
+
+            // Activate chosen topic
+            const activeTopic = document.getElementById(topicId);
+            if(activeTopic) {
+                activeTopic.classList.add('active');
+            }
+            element.classList.add('active');
+
+            // FIX: Smooth scroll to content on mobile
+            if (window.innerWidth <= 992) {
+                document.getElementById('main-content').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    </script>
+</body>
+</html>

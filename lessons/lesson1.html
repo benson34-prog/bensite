@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro to Forex | Benson FX Flow KE</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Lesson Page Specific Layout --- */
+        .lesson-wrapper {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            margin-top: 40px;
+            padding-bottom: 80px;
+        }
+
+        .lesson-sidebar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 24px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .lesson-nav-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .lesson-nav-item {
+            padding: 14px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            margin-bottom: 5px;
+            border: 1px solid transparent;
+        }
+
+        .lesson-nav-item:hover {
+            background: rgba(0, 255, 163, 0.05);
+            color: var(--accent-mint);
+            border-color: rgba(0, 255, 163, 0.1);
+        }
+
+        .lesson-nav-item.active {
+            background: var(--accent-mint);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .content-area {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 40px;
+            min-height: 75vh;
+            scroll-margin-top: 100px;
+        }
+
+        .topic-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .topic-content.active {
+            display: block;
+        }
+
+        .mobile-notice {
+            display: none;
+            background: rgba(0, 255, 163, 0.1);
+            color: var(--accent-mint);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px dashed var(--accent-mint);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .lesson-wrapper { grid-template-columns: 1fr; }
+            .lesson-sidebar { position: relative; top: 0; }
+            .mobile-notice { display: block; }
+            .content-area { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="brand">Benson <span>FX Flow KE</span></a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="index.html" class="active">Lessons</a></li>
+                    <li><a href="../feed/index.html">Feed</a></li>
+                    <li><a href="../help.html">Help</a></li>
+                    <li><a href="../profile/index.html">Admin's Profile</a></li>
+                </ul>
+                <button class="menu-btn" id="menu-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="lesson-wrapper">
+            
+            <aside class="lesson-sidebar">
+                <h3 style="color: var(--accent-mint); font-size: 1.2rem; padding-left: 10px;">Intro Course</h3>
+                
+                <div class="mobile-notice">
+                    ✨ Topic selected! Scroll down to read.
+                </div>
+
+                <ul class="lesson-nav-list">
+                    <li class="lesson-nav-item active" onclick="showTopic('what-is-forex', this)">What is Forex?</li>
+                    <li class="lesson-nav-item" onclick="showTopic('what-is-traded', this)">What is Traded?</li>
+                    <li class="lesson-nav-item" onclick="showTopic('who-trades', this)">Who Trades Forex?</li>
+                    <li class="lesson-nav-item" onclick="showTopic('make-money', this)">How We Make Money</li>
+                    <li class="lesson-nav-item" onclick="showTopic('broker-account', this)">Opening a Broker Account</li>
+                    <li class="lesson-nav-item" onclick="showTopic('use-mt5', this)">How to Use MT5</li>
+                    <li class="lesson-nav-item" onclick="showTopic('pip-explained', this)">What is a Pip?</li>
+                    <li class="lesson-nav-item" onclick="showTopic('lot-size', this)">What is a Lot Size?</li>
+                    <li class="lesson-nav-item" onclick="showTopic('leverage', this)">What is Leverage?</li>
+                    <li class="lesson-nav-item" onclick="showTopic('spreads', this)">Spreads Explained</li>
+                    <li class="lesson-nav-item" onclick="showTopic('sessions', this)">Trading Sessions</li>
+                    <li class="lesson-nav-item" onclick="showTopic('platforms', this)">Trading Platforms</li>
+                    <li class="lesson-nav-item" onclick="showTopic('orders', this)">Types of Orders</li>
+                    <li class="lesson-nav-item" onclick="showTopic('candlesticks', this)">Japanese Candlesticks</li>
+                    <li class="lesson-nav-item" onclick="showTopic('bid-ask', this)">Bid and Ask Price</li>
+                </ul>
+            </aside>
+
+            <main class="content-area" id="main-content">
+                
+                <div id="what-is-forex" class="topic-content active">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">What is Forex?</h2>
+                    <p>Enter your content for "What is Forex" here...</p>
+                </div>
+
+                <div id="what-is-traded" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">What is Traded in Forex?</h2>
+                    <p>Enter your content for "What is Traded" here...</p>
+                </div>
+
+                <div id="who-trades" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Who Trades Forex?</h2>
+                    <p>Enter your content for "Who Trades" here...</p>
+                </div>
+
+                <div id="make-money" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">How We Make Money in Forex</h2>
+                    <p>Enter your content for "How We Make Money" here...</p>
+                </div>
+
+                <div id="broker-account" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">How to Open an Account with a Broker</h2>
+                    <p>Enter your content for "Opening an Account" here...</p>
+                </div>
+
+                <div id="use-mt5" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">How to Use MT5</h2>
+                    <p>Enter your content for "Using MT5" here...</p>
+                </div>
+
+                <div id="pip-explained" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">What is a Pip?</h2>
+                    <p>Enter your content for "Pips" here...</p>
+                </div>
+
+                <div id="lot-size" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">What is a Lot Size?</h2>
+                    <p>Enter your content for "Lot Size" here...</p>
+                </div>
+
+                <div id="leverage" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">What is Leverage?</h2>
+                    <p>Enter your content for "Leverage" here...</p>
+                </div>
+
+                <div id="spreads" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Spreads Explained</h2>
+                    <p>Enter your content for "Spreads" here...</p>
+                </div>
+
+                <div id="sessions" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Trading Sessions</h2>
+                    <p>Enter your content for "Sessions" here...</p>
+                </div>
+
+                <div id="platforms" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Trading Platforms</h2>
+                    <p>Enter your content for "Platforms" here...</p>
+                </div>
+
+                <div id="orders" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Types of Orders</h2>
+                    <p>Enter your content for "Order Types" here...</p>
+                </div>
+
+                <div id="candlesticks" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Japanese Candlesticks</h2>
+                    <p>Enter your content for "Candlesticks" here...</p>
+                </div>
+
+                <div id="bid-ask" class="topic-content">
+                    <h2 style="color: var(--accent-mint); margin-bottom: 15px;">Bid and Ask Price Explained</h2>
+                    <p>Enter your content for "Bid and Ask" here...</p>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    
+    <script>
+        function showTopic(topicId, element) {
+            const contents = document.querySelectorAll('.topic-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const navItems = document.querySelectorAll('.lesson-nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            const activeTopic = document.getElementById(topicId);
+            if(activeTopic) {
+                activeTopic.classList.add('active');
+            }
+
+            element.classList.add('active');
+
+            if (window.innerWidth <= 992) {
+                document.getElementById('main-content').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            }
+        }
+    </script>
+</body>
+</html>

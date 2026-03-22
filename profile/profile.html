@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benson Wambua | Profile</title>
+    <style>
+        /* --- BENSON FX FLOW CSS (EMBEDDED) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+
+        :root {
+            /* PRIMARY THEME: DARK */
+            --bg-deep: #05060a;        
+            --bg-card: #111319;        
+            --accent-mint: #00ffa3;    
+            --accent-glow: rgba(0, 255, 163, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(17, 19, 25, 0.7);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* LIGHT MODE OVERRIDE */
+        body.light-mode {
+            --bg-deep: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(0, 0, 0, 0.08);
+            --glass-bg: rgba(248, 250, 252, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            transition: background-color 0.3s ease;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Navigation */
+        header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .brand { font-weight: 800; font-size: 1.4rem; }
+        .brand span { color: var(--accent-mint); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--text-secondary); font-weight: 500; text-decoration: none; }
+        .nav-links a.active, .nav-links a:hover { color: var(--accent-mint); }
+
+        /* Profile Header */
+        .profile-hero { padding: 80px 0 40px; text-align: center; }
+        .profile-hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 10px; }
+        .profile-hero h1 span { color: var(--accent-mint); }
+        .profile-hero p { color: var(--text-secondary); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+
+        /* Buttons */
+        .contact-group { margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 28px; border-radius: 12px; font-weight: 700; cursor: pointer;
+            text-decoration: none; display: inline-block; transition: var(--transition);
+        }
+        .btn-primary { background: var(--accent-mint); color: #000; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px var(--accent-glow); }
+        .btn-outline { border: 1px solid var(--border-subtle); color: var(--text-primary); }
+        .btn-outline:hover { border-color: var(--accent-mint); color: var(--accent-mint); }
+
+        /* Grid & Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 50px; }
+        .card { background: var(--bg-card); padding: 30px; border-radius: 24px; border: 1px solid var(--border-subtle); }
+        .card-tag { color: var(--accent-mint); background: rgba(0, 255, 163, 0.1); padding: 5px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; }
+
+        /* PDF Section */
+        .pdf-section { margin-top: 60px; padding: 50px; text-align: center; border: 2px dashed var(--border-subtle); border-radius: 30px; }
+        
+        /* Hamburger Menu */
+        .menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+        .menu-btn span { width: 25px; height: 2px; background: var(--accent-mint); transition: var(--transition); }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; flex-direction: column; position: absolute; top: 80px; left: 0; 
+                width: 100%; background: var(--bg-card); padding: 40px; text-align: center; gap: 20px;
+            }
+            .nav-links.active { display: flex; border-bottom: 2px solid var(--accent-mint); }
+            .menu-btn { display: flex; }
+            .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+            .menu-btn.open span:nth-child(2) { opacity: 0; }
+            .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="brand">BENSON<span> FX FLOW</span></div>
+                <ul class="nav-links" id="nav-links">
+                   
+                    <li><a href="profile.html" class="active">Profile</a></li>
+                    <li><a href="#" id="theme-toggle">🌓 Theme</a></li>
+                </ul>
+                <button class="menu-btn" id="menu-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="profile-hero">
+            <p>Full-Time Trader</p>
+            <h1>My Name is <span>Benson Wambua</span></h1>
+            
+            <div class="contact-group">
+                <a href="mailto:bensn0636@gmail.com" class="btn btn-primary">Email Me</a>
+                <a href="tel:0793790498" class="btn btn-outline">Call: 0793790498</a>
+            </div>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <span class="card-tag">WHO AM I</span>
+                <h2 style="margin: 15px 0;">The Trader</h2>
+                <p style="color: var(--text-secondary);">I am a full-time professional trader navigating the financial markets with precision and discipline.</p>
+            </div>
+            <div class="card">
+                <span class="card-tag">STRATEGY</span>
+                <h2 style="margin: 15px 0;">ICT / SMC</h2>
+                <p style="color: var(--text-secondary);">I specialize in Inner Circle Trader (ICT) and Smart Money Concepts, venturing deep into institutional order flow.</p>
+            </div>
+        </div>
+
+        <section class="pdf-section">
+            <h2 style="margin-bottom: 10px;">My Trading Journey</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 30px;">"Click here to see a journey made to records and journaled"</p>
+            <a href="journey.pdf" target="_blank" class="btn btn-primary" style="padding: 18px 40px;">View Journal Records (PDF)</a>
+        </section>
+    </main>
+
+    <script>
+        // --- ALL-IN-ONE JAVASCRIPT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+            const themeToggle = document.getElementById('theme-toggle');
+
+            // 1. Mobile Menu
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                menuToggle.classList.toggle('open');
+            });
+
+            // 2. Dark/Light Mode
+            themeToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.body.classList.toggle('light-mode');
+            });
+        });
+    </script>
+</body>
+</html>
